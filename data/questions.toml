@@ -1,0 +1,34 @@
+# Development questions: they may be read while improving the search. The final, held-back ones go elsewhere.
+# `expected` is the article that answers the question. It is empty when no loaded article does.
+
+[[questions]]
+text = "¿Puede mi vecino trabajar en la construcción de noche?"
+expected = "162/2024 art. 28"
+
+[[questions]]
+text = "¿Hasta qué hora pueden hacer ruido en la obra de al lado?"
+expected = "162/2024 art. 28"
+
+[[questions]]
+text = "Un camión descarga mercadería en la calle a la madrugada, ¿está permitido?"
+expected = "162/2024 art. 29"
+
+[[questions]]
+text = "¿Puedo hacer una fiesta de cumpleaños en mi casa?"
+expected = "162/2024 art. 13"
+
+[[questions]]
+text = "Mi vecino alquila su casa para fiestas y cobra entrada, ¿se puede?"
+expected = "162/2024 art. 14"
+
+[[questions]]
+text = "¿Está permitido tocar bocina en la calle?"
+expected = "162/2024 art. 32"
+
+[[questions]]
+text = "¿Cuánto es la multa por tocar bocina?"
+expected = ""
+
+[[questions]]
+text = "¿Dónde pido permiso para cortar un árbol?"
+expected = ""
