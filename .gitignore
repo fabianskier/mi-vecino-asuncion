@@ -8,3 +8,6 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 dist/
+
+# Original PDFs: downloaded once, never committed
+data/raw/

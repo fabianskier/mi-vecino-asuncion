@@ -1,0 +1,24 @@
+# Only the text that was passed (page 6). Pages 4 and 5 also quote earlier drafts of the same two articles.
+ordinance = "426/2014"
+
+[[articles]]
+number = "14"
+page = 6
+reviewed_on = 2026-12-29
+text = """
+Los trabajos temporales como los de construcción públicas o privadas, así como el uso de maquinarias y herramientas requerido en estos no podrán realizarse ni emplearse entre las 22:00 y las 06:00 horas, si producen un incremento sobre el nivel de fondo de los niveles sonoros del interior de las propiedades colindantes en zonas tipificadas como residenciales por el Plan Regulador, esta prohibición rige entre las 20:00 a las 06:00 horas.
+
+Se exceptúa de la prohibición de trabajar en horas nocturnas las obras urgentes por razones de necesidad o peligro, o aquellas que por sus inconvenientes no puedan hacerse de día. El trabajo nocturno deberá ser autorizado expresamente por la autoridad municipal, que determinará los límites sonoros que deberá cumplir.
+
+El incumplimiento de este artículo será considerado como falta gravísima.
+"""
+
+[[articles]]
+number = "15"
+page = 6
+reviewed_on = 2026-12-29
+text = """
+Las actividades de carga y descarga de mercancías, manipulación de cajas, contenedores, materiales de construcción y objetos similares en la vía pública se prohíben entre las 22:00 a 06:00 horas, cuando estas operaciones superen los niveles de ruido establecidos en la presente ordenanza. En zonas tipificadas como residenciales por el Plan Regulador esta prohibición rige entre las 20:00 a las 06:00 horas. En el horario restante de la jornada deberán realizarse con el máximo cuidado, a fin de minimizar las molestias y reducirlas a las estrictamente necesarias. Quedan excluidas de esta norma las actuaciones de reconocida urgencia.
+
+El incumplimiento de este artículo será considerado falta gravísima.
+"""
