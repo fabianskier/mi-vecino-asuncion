@@ -20,7 +20,7 @@ COMMON_WORDS = frozenset(_COMMON.split())
 @dataclass(frozen=True, slots=True)
 class Hit:
     article: Article
-    score: int
+    score: float
 
 
 def search(question: str, articles: Sequence[Article], limit: int) -> list[Hit]:
