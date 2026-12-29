@@ -1,0 +1,43 @@
+ordinance = "162/2024"
+
+[[articles]]
+number = "13"
+page = 21
+reviewed_on = 2026-12-29
+text = """
+Los propietarios de viviendas o los responsables de actividades sin fines lucrativos que potencialmente puedan generar ruidos molestos, deberán regirse por la presente reglamentación debiendo solicitar ante la Autoridad de Aplicación Municipal la autorización para la realización de eventos sociales especiales tales como cumpleaños, casamientos y similares.
+"""
+
+[[articles]]
+number = "14"
+page = 21
+reviewed_on = 2026-12-29
+text = """
+No se autorizarán fiestas, actos públicos y/o privados o eventos con fines lucrativos en viviendas particulares emplazadas en las áreas residenciales definidas como tales por el Plan Regulador de la Ciudad.
+"""
+
+[[articles]]
+number = "28"
+page = 23
+reviewed_on = 2026-12-29
+text = """
+No está permitida la realización de trabajos de construcción de obras públicas o privadas, entre las 22:00 y las 06:00 horas.
+
+El trabajo nocturno deberá ser autorizado expresamente por la autoridad municipal y sólo en casos de obras urgentes por razones de necesidad o peligro, o aquellas que por sus inconvenientes no puedan hacerse de día.
+"""
+
+[[articles]]
+number = "29"
+page = 23
+reviewed_on = 2026-12-29
+text = """
+Las actividades de carga y descarga de mercaderías, manipulación de cajas, contenedores, materiales de construcción y objetos similares en la vía Pública se prohíben entre las 22:00 a 06:00 horas. En el horario restante de la jornada deberán realizarse con el máximo cuidado, a fin de minimizar las molestias y reducirlas a las estrictamente necesarias. Quedan excluidas de esta norma las actuaciones de reconocida urgencia.
+"""
+
+[[articles]]
+number = "32"
+page = 23
+reviewed_on = 2026-12-29
+text = """
+Queda prohibido el uso de bocinas de automotores, salvo casos de peligro inminente.
+"""

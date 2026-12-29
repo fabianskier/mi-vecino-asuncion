@@ -1,0 +1,53 @@
+# Status is set by a person, never by a model. Without `reviewed_on`, the code treats the status as unknown.
+# `date` is the one shown by the archive. Page numbers are those of the PDF.
+
+[[ordinances]]
+id = "162/2024"
+title = "Que regula los ruidos molestos"
+topic = "noise"
+date = 2024-12-11
+status = "in_force"
+status_evidence = "The archive lists it without a repeal note"
+reviewed_on = 2026-12-29
+archive_id = 40328
+sha256 = "8af6cb06d5dbf04eefd8910fd82b823e6b9ded7398e2a27ccc3af15a35d2c08c"
+
+[[ordinances]]
+id = "426/2014"
+title = "Modifica los artículos 14 y 15 de la Ordenanza 183/2004"
+topic = "noise"
+date = 2014-08-27
+status = "repealed"
+reviewed_on = 2026-12-29
+archive_id = 4427
+sha256 = "dd865f61fe0973f4bd769a447ff5a41ce5ad0a053a2293e1b6a071db28563c46"
+
+[[ordinances]]
+id = "183/2004"
+title = "Que regula los ruidos molestos"
+topic = "noise"
+date = 2004-12-30
+status = "repealed"
+reviewed_on = 2026-12-29
+archive_id = 4991
+sha256 = "45bf3ae2bb47852f98eaaf9fd5497c11f31fd1e84a88355a1b6b1071288bad41"
+
+# One fact per entry, with the place that proves it.
+
+[[relations]]
+source = "162/2024"
+action = "repeals"
+target = "426/2014"
+evidence = "162/2024, art. 65, page 29"
+
+[[relations]]
+source = "162/2024"
+action = "repeals"
+target = "183/2004"
+evidence = "162/2024, art. 65, page 29"
+
+[[relations]]
+source = "426/2014"
+action = "amends"
+target = "183/2004"
+evidence = "426/2014, art. 1, pages 5 and 6"
