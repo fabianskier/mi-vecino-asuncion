@@ -30,3 +30,11 @@ def test_article_without_shared_words_is_left_out() -> None:
 
 def test_limit_keeps_only_the_best() -> None:
     assert search("fiestas cumpleaños bocinas", [HORNS, PARTIES], limit=1) == [Hit(PARTIES, 2)]
+
+
+def test_singular_and_plural_match() -> None:
+    assert search("bocina", [HORNS], limit=5) == [Hit(HORNS, 1)]
+
+
+def test_common_words_do_not_count() -> None:
+    assert search("el uso de la casa", [HORNS, PARTIES], limit=5) == [Hit(HORNS, 1)]
