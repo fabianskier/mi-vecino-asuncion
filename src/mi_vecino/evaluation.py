@@ -48,11 +48,11 @@ def evaluate_search(
             continue
         found = [hit.article for hit in find(question.text)]
         repealed_first = bool(found) and statuses[found[0].ordinance] is Status.REPEALED
-        outcomes.append(Outcome(question, tuple(map(_label, found)), repealed_first))
+        outcomes.append(Outcome(question, tuple(map(label, found)), repealed_first))
     return outcomes
 
 
-def _label(article: Article) -> str:
+def label(article: Article) -> str:
     return f"{article.ordinance} art. {article.number}"
 
 
