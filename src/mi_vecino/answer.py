@@ -1,6 +1,7 @@
 """Asks a model to answer a question using only the articles that the search found."""
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
+from typing import Any
 
 import httpx
 
@@ -29,10 +30,18 @@ def build_messages(question: str, articles: Sequence[Article]) -> list[dict[str,
     ]
 
 
-def ask_model(client: httpx.Client, model: str, context_tokens: int, messages: list[dict[str, str]]) -> str:
+def ask_model(
+    client: httpx.Client,
+    model: str,
+    context_tokens: int,
+    messages: list[dict[str, str]],
+    schema: Mapping[str, Any] | None = None,
+) -> str:
+    """Return the model's text. With a `schema`, the server forces that text to be JSON of that shape."""
     response = client.post(
         "/api/chat",
         json={
+            **({"format": schema} if schema else {}),
             "model": model,
             "messages": messages,
             "stream": False,

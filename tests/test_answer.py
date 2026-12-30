@@ -41,6 +41,15 @@ def test_context_size_is_explicit_and_truncation_is_off() -> None:
     assert (sent["options"]["num_ctx"], sent["truncate"], sent["shift"]) == (4096, False, False)
 
 
+def test_schema_is_sent_as_the_format() -> None:
+    requests: list[httpx.Request] = []
+    client = client_answering(200, {"done_reason": "stop", "message": {"content": "{}"}}, requests)
+
+    ask_model(client, "m", 4096, [], {"type": "object"})
+
+    assert json.loads(requests[0].content)["format"] == {"type": "object"}
+
+
 def test_rejected_prompt_is_an_error() -> None:
     client = client_answering(400, {"error": "prompt too long"})
 
