@@ -42,34 +42,55 @@ def final_grade(question: Question, answer: str, stated: Mapping[str, bool]) -> 
     return Final(Grade.WRONG if reasons else Grade.RIGHT, tuple(reasons))
 
 
-def _read(path: str) -> list[dict[str, Any]]:
-    return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()]
+@dataclass(frozen=True, slots=True)
+class Graded:
+    question: Question
+    articles: tuple[str, ...]
+    answer: str
+    model: str
+    seconds: float
+    final: Final
+
+    @property
+    def had_article(self) -> bool:
+        """Whether the search gave the model the article that answers."""
+        return self.question.expected in self.articles
+
+
+def grade_run(answers: Path, verdicts: Path, questions: Path) -> list[Graded]:
+    known = {question.text: question for question in load_questions(questions)}
+    stated: dict[tuple[str, str], dict[str, bool]] = {}
+    for verdict in _read(verdicts):
+        stated.setdefault((verdict["question"], verdict["answer"]), {})[verdict["fact"]] = verdict["stated"]
+
+    graded: list[Graded] = []
+    for record in _read(answers):
+        if record["question"] not in known:
+            raise ReportError(f"not one of our test questions: {record['question']}")
+        question, answer = known[record["question"]], record["answer"]
+        final = final_grade(question, answer, stated.get((question.text, answer), {}))
+        graded.append(Graded(question, tuple(record["articles"]), answer, record["model"], record["seconds"], final))
+    return graded
+
+
+def _read(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
 def main() -> None:
     if len(sys.argv) != 3:
         sys.exit("usage: uv run python -m mi_vecino.report results/<answers>.jsonl results/<verdicts>.jsonl")
-    questions = {question.text: question for question in load_questions(Path("data/questions.toml"))}
-    records = _read(sys.argv[1])
-    stated: dict[tuple[str, str], dict[str, bool]] = {}
-    for verdict in _read(sys.argv[2]):
-        stated.setdefault((verdict["question"], verdict["answer"]), {})[verdict["fact"]] = verdict["stated"]
-
-    grades: Counter[Grade] = Counter()
-    wrong_with_article = 0
-    for record in records:
-        question = questions[record["question"]]
-        final = final_grade(question, record["answer"], stated.get((question.text, record["answer"]), {}))
-        grades[final.grade] += 1
-        if final.grade is Grade.WRONG and question.expected in record["articles"]:
-            wrong_with_article += 1
-        print(f"{final.grade:<13} {question.text}")
-        for reason in final.reasons:
+    run = grade_run(Path(sys.argv[1]), Path(sys.argv[2]), Path("data/questions.toml"))
+    for item in run:
+        print(f"{item.final.grade:<13} {item.question.text}")
+        for reason in item.final.reasons:
             print(f"{'':<13}   {reason}")
 
+    grades = Counter(item.final.grade for item in run)
+    wrong_with_article = sum(item.final.grade is Grade.WRONG and item.had_article for item in run)
     print()
     for result in Grade:
-        print(f"{result:<13} {grades[result]} of {len(records)}")
+        print(f"{result:<13} {grades[result]} of {len(run)}")
     print(f"wrong with the right article in hand: {wrong_with_article} of {grades[Grade.WRONG]}")
 
 

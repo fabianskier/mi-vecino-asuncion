@@ -1,8 +1,11 @@
+import json
+from pathlib import Path
+
 import pytest
 
 from mi_vecino.evaluation import Question
 from mi_vecino.grading import Grade
-from mi_vecino.report import Final, ReportError, final_grade
+from mi_vecino.report import Final, ReportError, final_grade, grade_run
 
 PARTY = Question("¿Fiesta?", "162/2024 art. 13", ("Needs authorization",), ("Banned",))
 FINE = Question("¿Multa?", "")
@@ -40,3 +43,34 @@ def test_answer_without_an_article_is_left_for_a_person() -> None:
 def test_missing_verdict_is_an_error() -> None:
     with pytest.raises(ReportError, match="Banned"):
         final_grade(PARTY, "Una respuesta.", {"Needs authorization": True})
+
+
+def write_run(folder: Path, question: str) -> tuple[Path, Path, Path]:
+    answers, verdicts, questions = folder / "answers.jsonl", folder / "verdicts.jsonl", folder / "questions.toml"
+    record = {
+        "question": question,
+        "articles": ["162/2024 art. 13"],
+        "answer": "Pedí permiso.",
+        "model": "m",
+        "seconds": 1.5,
+    }
+    verdict = {"question": question, "answer": "Pedí permiso.", "fact": "Needs authorization", "stated": True}
+    answers.write_text(json.dumps(record), encoding="utf-8")
+    verdicts.write_text(json.dumps(verdict), encoding="utf-8")
+    questions.write_text(
+        '[[questions]]\ntext = "¿Fiesta?"\nexpected = "162/2024 art. 13"\nmust_say = ["Needs authorization"]\n',
+        encoding="utf-8",
+    )
+    return answers, verdicts, questions
+
+
+def test_saved_answers_are_joined_with_their_verdicts(tmp_path: Path) -> None:
+    [graded] = grade_run(*write_run(tmp_path, "¿Fiesta?"))
+
+    assert graded.final == Final(Grade.RIGHT)
+    assert graded.had_article
+
+
+def test_text_that_is_not_a_test_question_is_rejected(tmp_path: Path) -> None:
+    with pytest.raises(ReportError, match="not one of our test questions"):
+        grade_run(*write_run(tmp_path, "Vivo en la calle Palma y..."))
