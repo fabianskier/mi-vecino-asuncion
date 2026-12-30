@@ -31,7 +31,10 @@ must_not_say = ["The ban starts at 20:00"]
 text = "¿Puedo hacer una fiesta de cumpleaños en mi casa?"
 expected = "162/2024 art. 13"
 must_say = ["The municipality has to authorize the party"]
-must_not_say = ["Birthday parties at home are banned"]
+must_not_say = [
+    "Birthday parties at home are banned",
+    "As a general rule, parties are not authorized in homes in residential areas",
+]
 
 [[questions]]
 text = "Mi vecino alquila su casa para fiestas y cobra entrada, ¿se puede?"
