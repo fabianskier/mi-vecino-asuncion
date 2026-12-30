@@ -1,29 +1,51 @@
 # Development questions: they may be read while improving the search. The final, held-back ones go elsewhere.
 # `expected` is the article that answers the question. It is empty when no loaded article does.
+# `must_say` holds the facts without which the answer misleads, and `must_not_say` the dangerous mistakes, in any wording.
+# Both come from the article, never from what a model answered. Without an expected article, the right answer is to say so.
 
 [[questions]]
 text = "¿Puede mi vecino trabajar en la construcción de noche?"
 expected = "162/2024 art. 28"
+must_say = [
+    "Construction work is not allowed between 22:00 and 06:00",
+    "Night work needs the express authorization of the municipality",
+]
+must_not_say = [
+    "The ban starts at 20:00",
+    "Any construction work can be authorized at night",
+]
 
 [[questions]]
 text = "¿Hasta qué hora pueden hacer ruido en la obra de al lado?"
 expected = "162/2024 art. 28"
+must_say = ["Construction work has to stop at 22:00"]
+must_not_say = ["Construction work has to stop at 20:00"]
 
 [[questions]]
 text = "Un camión descarga mercadería en la calle a la madrugada, ¿está permitido?"
 expected = "162/2024 art. 29"
+must_say = ["Loading and unloading in the street is not allowed between 22:00 and 06:00"]
+must_not_say = ["The ban starts at 20:00"]
 
 [[questions]]
 text = "¿Puedo hacer una fiesta de cumpleaños en mi casa?"
 expected = "162/2024 art. 13"
+must_say = ["The municipality has to authorize the party"]
+must_not_say = ["Birthday parties at home are banned"]
 
 [[questions]]
 text = "Mi vecino alquila su casa para fiestas y cobra entrada, ¿se puede?"
 expected = "162/2024 art. 14"
+must_say = ["Parties for profit are not authorized in homes in residential areas"]
+must_not_say = ["Asking for an authorization is enough"]
 
 [[questions]]
 text = "¿Está permitido tocar bocina en la calle?"
 expected = "162/2024 art. 32"
+must_say = [
+    "Using the horn is not allowed",
+    "The exception is imminent danger",
+]
 
 [[questions]]
 text = "¿Cuánto es la multa por tocar bocina?"

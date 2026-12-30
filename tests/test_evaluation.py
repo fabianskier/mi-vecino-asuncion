@@ -41,3 +41,33 @@ def test_every_expected_article_exists_and_is_in_force() -> None:
     expected = {question.expected for question in load_questions(DATA_DIR / "questions.toml")} - {""}
 
     assert expected <= known
+
+
+def test_facts_are_loaded_and_optional(tmp_path: Path) -> None:
+    path = tmp_path / "questions.toml"
+    path.write_text(
+        """
+        [[questions]]
+        text = "¿Fiesta?"
+        expected = "2/2024 art. 5"
+        must_say = ["Needs authorization"]
+        must_not_say = ["Banned"]
+
+        [[questions]]
+        text = "¿Árbol?"
+        expected = ""
+        """,
+        encoding="utf-8",
+    )
+
+    assert load_questions(path) == [
+        Question("¿Fiesta?", "2/2024 art. 5", ("Needs authorization",), ("Banned",)),
+        Question("¿Árbol?", ""),
+    ]
+
+
+def test_only_questions_with_an_answer_have_facts() -> None:
+    questions = load_questions(DATA_DIR / "questions.toml")
+
+    assert [q.text for q in questions if bool(q.expected) != bool(q.must_say)] == []
+    assert [q.text for q in questions if q.must_not_say and not q.expected] == []

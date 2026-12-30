@@ -19,6 +19,8 @@ LIMIT = 3
 class Question:
     text: str
     expected: str
+    must_say: tuple[str, ...] = ()
+    must_not_say: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,7 +37,10 @@ class Outcome:
 
 def load_questions(path: Path) -> list[Question]:
     rows = tomllib.loads(path.read_text(encoding="utf-8"))["questions"]
-    return [Question(row["text"], row["expected"]) for row in rows]
+    return [
+        Question(row["text"], row["expected"], tuple(row.get("must_say", ())), tuple(row.get("must_not_say", ())))
+        for row in rows
+    ]
 
 
 def evaluate_search(
@@ -48,11 +53,11 @@ def evaluate_search(
             continue
         found = [hit.article for hit in find(question.text)]
         repealed_first = bool(found) and statuses[found[0].ordinance] is Status.REPEALED
-        outcomes.append(Outcome(question, tuple(map(_label, found)), repealed_first))
+        outcomes.append(Outcome(question, tuple(map(label, found)), repealed_first))
     return outcomes
 
 
-def _label(article: Article) -> str:
+def label(article: Article) -> str:
     return f"{article.ordinance} art. {article.number}"
 
 

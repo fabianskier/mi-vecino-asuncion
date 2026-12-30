@@ -11,3 +11,6 @@ dist/
 
 # Original PDFs: downloaded once, never committed
 data/raw/
+
+# Answers saved by each run
+results/
