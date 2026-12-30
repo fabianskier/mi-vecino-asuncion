@@ -8,10 +8,12 @@ from mi_vecino.corpus import Article
 
 MAX_ANSWER_TOKENS = 300
 
-INSTRUCTIONS = """\
+REFUSAL = "No lo pude confirmar."
+
+INSTRUCTIONS = f"""\
 You help residents of Asunción, Paraguay, understand city ordinances.
 Answer in simple Spanish, in at most three sentences.
-Use only the articles below. If they don't answer the question, say exactly: "No lo pude confirmar."
+Use only the articles below. If they don't answer the question, say exactly: "{REFUSAL}"
 """
 
 
