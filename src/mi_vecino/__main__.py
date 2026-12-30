@@ -6,7 +6,7 @@ from pathlib import Path
 
 import httpx
 
-from mi_vecino.answer import ask_model, build_messages
+from mi_vecino.answer import SCHEMA, ask_model, build_messages, read_answer
 from mi_vecino.corpus import load_corpus
 from mi_vecino.embeddings import embed_articles, embed_question, nearest
 
@@ -21,7 +21,8 @@ def main() -> None:
         articles = embed_articles(client, embedding_model, corpus.articles_in_force())
         hits = nearest(embed_question(client, embedding_model, question), articles, limit=3)
         messages = build_messages(question, [hit.article for hit in hits])
-        print(ask_model(client, os.environ["MODEL"], int(os.environ["CONTEXT_TOKENS"]), messages))
+        reply = ask_model(client, os.environ["MODEL"], int(os.environ["CONTEXT_TOKENS"]), messages, SCHEMA)
+        print(read_answer(reply))
 
     print("\nArticles given to the model:")
     for hit in hits:

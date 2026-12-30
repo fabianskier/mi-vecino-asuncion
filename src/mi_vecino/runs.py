@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 import httpx
 
-from mi_vecino.answer import ask_model, build_messages
+from mi_vecino.answer import SCHEMA, ask_model, build_messages, read_answer
 from mi_vecino.corpus import Article, load_corpus
 from mi_vecino.embeddings import Vector, embed_articles, embed_question, nearest
 from mi_vecino.evaluation import LIMIT, Question, label, load_questions
@@ -41,7 +41,7 @@ def answer_question(
     hits = nearest(embed_question(client, embedding_model, question.text), vectors, LIMIT)
     articles = [hit.article for hit in hits]
     start = time.perf_counter()
-    answer = ask_model(client, model, context_tokens, build_messages(question.text, articles))
+    answer = read_answer(ask_model(client, model, context_tokens, build_messages(question.text, articles), SCHEMA))
     seconds = round(time.perf_counter() - start, 2)
     return Record(question.text, question.expected, tuple(map(label, articles)), answer, model, seconds)
 

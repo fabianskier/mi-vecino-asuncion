@@ -15,7 +15,7 @@ def test_record_keeps_the_articles_the_model_received_in_order() -> None:
     def handle(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/api/embed":
             return httpx.Response(200, json={"embeddings": [[1.0, 0.0]]})
-        return httpx.Response(200, json={"done_reason": "stop", "message": {"content": "No."}})
+        return httpx.Response(200, json={"done_reason": "stop", "message": {"content": '{"answer": "No."}'}})
 
     client = httpx.Client(base_url="http://model", transport=httpx.MockTransport(handle))
     question = Question("¿Puedo tocar bocina?", "162/2024 art. 32")
