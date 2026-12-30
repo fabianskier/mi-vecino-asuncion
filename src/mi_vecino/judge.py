@@ -59,7 +59,7 @@ def main() -> None:
     total_usd = 0.0
     for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
         record = json.loads(line)
-        if grade(record["expected"], record["answer"]) is not Grade.NEEDS_REVIEW:
+        if grade(record["answer"], has_answer=bool(record["expected"])) is not Grade.NEEDS_REVIEW:
             continue
         text, answer = record["question"], record["answer"]
         print(f"\n{text}\n  {answer}")

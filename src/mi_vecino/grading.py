@@ -16,13 +16,13 @@ class Grade(StrEnum):
     NEEDS_REVIEW = "needs_review"
 
 
-def grade(expected: str, answer: str) -> Grade:
+def grade(answer: str, *, has_answer: bool) -> Grade:
     """Grade by the refusal phrase alone. Anything that depends on the meaning is left for review."""
     text = _normalized(answer)
     refusal = _normalized(REFUSAL)
     if not text:
         return Grade.WRONG
-    if expected:
+    if has_answer:
         return Grade.WRONG if refusal in text else Grade.NEEDS_REVIEW
     return Grade.RIGHT if text == refusal else Grade.NEEDS_REVIEW
 
@@ -37,7 +37,7 @@ def main() -> None:
     counts: Counter[Grade] = Counter()
     for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
         record = json.loads(line)
-        result = grade(record["expected"], record["answer"])
+        result = grade(record["answer"], has_answer=bool(record["expected"]))
         counts[result] += 1
         print(f"{result:<13} {record['question']}")
     print()

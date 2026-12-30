@@ -15,10 +15,14 @@ from mi_vecino.search import Hit, search
 LIMIT = 3
 
 
+class QuestionError(ValueError):
+    """A test question is written in a way that would give a false grade."""
+
+
 @dataclass(frozen=True, slots=True)
 class Question:
     text: str
-    expected: str
+    expected: tuple[str, ...]  # Every article the answer needs, or none when no loaded article answers
     must_say: tuple[str, ...] = ()
     must_not_say: tuple[str, ...] = ()
 
@@ -31,14 +35,25 @@ class Outcome:
 
     @property
     def rank(self) -> int | None:
-        """Position of the right article, starting at 1, or None when it wasn't found."""
-        return self.found.index(self.question.expected) + 1 if self.question.expected in self.found else None
+        """How many articles to read, from the top, to have every expected one. None when any is missing."""
+        if not set(self.question.expected) <= set(self.found):
+            return None
+        return max(self.found.index(name) for name in self.question.expected) + 1
+
+    @property
+    def right_first(self) -> bool:
+        return bool(self.found) and self.found[0] in self.question.expected
 
 
 def load_questions(path: Path) -> list[Question]:
     rows = tomllib.loads(path.read_text(encoding="utf-8"))["questions"]
+    for row in rows:
+        if not isinstance(row["expected"], list):  # tuple("162/2024") would split the name into letters
+            raise QuestionError(f"expected must be a list in: {row['text']}")
     return [
-        Question(row["text"], row["expected"], tuple(row.get("must_say", ())), tuple(row.get("must_not_say", ())))
+        Question(
+            row["text"], tuple(row["expected"]), tuple(row.get("must_say", ())), tuple(row.get("must_not_say", ()))
+        )
         for row in rows
     ]
 
@@ -83,11 +98,13 @@ def _report(name: str, outcomes: Sequence[Outcome]) -> None:
     total = len(outcomes)
     print(f"\n== {name}")
     for outcome in outcomes:
-        if outcome.rank != 1:
+        if not outcome.right_first or outcome.rank is None:
             print(f"  rank {outcome.rank or '-'}  {outcome.question.text}")
-    print(f"  right article first:       {sum(outcome.rank == 1 for outcome in outcomes)} of {total}")
-    print(f"  right article in the top {LIMIT}: {sum(outcome.rank is not None for outcome in outcomes)} of {total}")
-    print(f"  repealed article first:    {sum(outcome.repealed_first for outcome in outcomes)} of {total}")
+    print(f"  a right article first:           {sum(outcome.right_first for outcome in outcomes)} of {total}")
+    print(
+        f"  every right article in the top {LIMIT}: {sum(outcome.rank is not None for outcome in outcomes)} of {total}"
+    )
+    print(f"  repealed article first:          {sum(outcome.repealed_first for outcome in outcomes)} of {total}")
 
 
 if __name__ == "__main__":

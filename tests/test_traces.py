@@ -35,7 +35,7 @@ def sent_by(run: list[Graded]) -> tuple[list[str], list[dict[str, Any]]]:
 
 
 def test_search_and_answer_are_separate_steps_with_their_own_scores() -> None:
-    question = Question("¿Fiesta?", "162/2024 art. 13", ("Needs authorization",))
+    question = Question("¿Fiesta?", ("162/2024 art. 13",), ("Needs authorization",))
     final = Final(Grade.WRONG, ("doesn't say: Needs authorization",))
 
     steps, scores = sent_by([Graded(question, ("162/2024 art. 13",), "No.", "m", 1.5, final)])
@@ -45,7 +45,7 @@ def test_search_and_answer_are_separate_steps_with_their_own_scores() -> None:
 
 
 def test_question_without_an_article_has_no_search_score() -> None:
-    run = [Graded(Question("¿Multa?", ""), (), "No lo pude confirmar.", "m", 1.5, Final(Grade.RIGHT))]
+    run = [Graded(Question("¿Multa?", ()), (), "No lo pude confirmar.", "m", 1.5, Final(Grade.RIGHT))]
 
     _, scores = sent_by(run)
 

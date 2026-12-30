@@ -20,7 +20,7 @@ def test_record_keeps_the_articles_the_model_received_in_order() -> None:
         return Reply('{"answer": "No."}', 0.5)
 
     client = httpx.Client(base_url="http://model", transport=httpx.MockTransport(handle))
-    question = Question("¿Puedo tocar bocina?", "162/2024 art. 32")
+    question = Question("¿Puedo tocar bocina?", ("162/2024 art. 32",))
 
     record = answer_question(client, "e", ask, "m", question, [(PARTIES, [0.0, 1.0]), (HORNS, [1.0, 0.0])])
 
@@ -36,7 +36,7 @@ def test_record_keeps_the_articles_the_model_received_in_order() -> None:
 
 def test_each_record_is_one_readable_line(tmp_path: Path) -> None:
     path = tmp_path / "results" / "answers.jsonl"
-    record = Record("¿Árbol?", "", ("162/2024 art. 13",), "Primera línea.\nSegunda.", "m", 1.5, 0.0)
+    record = Record("¿Árbol?", (), ("162/2024 art. 13",), "Primera línea.\nSegunda.", "m", 1.5, 0.0)
 
     append_record(path, record)
     append_record(path, record)

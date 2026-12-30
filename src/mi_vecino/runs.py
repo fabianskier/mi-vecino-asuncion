@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 @dataclass(frozen=True, slots=True)
 class Record:
     question: str
-    expected: str
+    expected: tuple[str, ...]
     articles: tuple[str, ...]
     answer: str
     model: str
