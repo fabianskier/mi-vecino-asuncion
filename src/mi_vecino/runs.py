@@ -7,6 +7,7 @@ from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import httpx
 
@@ -14,6 +15,9 @@ from mi_vecino.answer import ask_model, build_messages
 from mi_vecino.corpus import Article, load_corpus
 from mi_vecino.embeddings import Vector, embed_articles, embed_question, nearest
 from mi_vecino.evaluation import LIMIT, Question, label, load_questions
+
+if TYPE_CHECKING:
+    from _typeshed import DataclassInstance  # Exists only for the type checker
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,7 +46,7 @@ def answer_question(
     return Record(question.text, question.expected, tuple(map(label, articles)), answer, model, seconds)
 
 
-def append_record(path: Path, record: Record) -> None:
+def append_record(path: Path, record: DataclassInstance) -> None:
     """Add one line, so that a failure halfway keeps the answers already saved."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as file:
