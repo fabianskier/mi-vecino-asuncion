@@ -2,7 +2,8 @@ import pytest
 
 from mi_vecino.answer import ModelError
 from mi_vecino.claude import Reply
-from mi_vecino.judge import Ask, Verdict, judge_fact
+from mi_vecino.judge import Verdict, judge_fact
+from mi_vecino.models import Ask
 
 
 def judge_with(ask: Ask) -> Verdict:

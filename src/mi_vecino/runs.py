@@ -11,10 +11,11 @@ from typing import TYPE_CHECKING
 
 import httpx
 
-from mi_vecino.answer import SCHEMA, ask_model, build_messages, read_answer
+from mi_vecino.answer import INSTRUCTIONS, SCHEMA, build_prompt, read_answer
 from mi_vecino.corpus import Article, load_corpus
 from mi_vecino.embeddings import Vector, embed_articles, embed_question, nearest
 from mi_vecino.evaluation import LIMIT, Question, label, load_questions
+from mi_vecino.models import Ask, connect
 
 if TYPE_CHECKING:
     from _typeshed import DataclassInstance  # Exists only for the type checker
@@ -28,22 +29,24 @@ class Record:
     answer: str
     model: str
     seconds: float
+    usd: float
 
 
 def answer_question(
     client: httpx.Client,
     embedding_model: str,
+    ask: Ask,
     model: str,
-    context_tokens: int,
     question: Question,
     vectors: Sequence[tuple[Article, Vector]],
 ) -> Record:
     hits = nearest(embed_question(client, embedding_model, question.text), vectors, LIMIT)
     articles = [hit.article for hit in hits]
     start = time.perf_counter()
-    answer = read_answer(ask_model(client, model, context_tokens, build_messages(question.text, articles), SCHEMA))
+    reply = ask(build_prompt(question.text, articles))
     seconds = round(time.perf_counter() - start, 2)
-    return Record(question.text, question.expected, tuple(map(label, articles)), answer, model, seconds)
+    found = tuple(map(label, articles))
+    return Record(question.text, question.expected, found, read_answer(reply.text), model, seconds, reply.usd)
 
 
 def append_record(path: Path, record: DataclassInstance) -> None:
@@ -56,16 +59,18 @@ def append_record(path: Path, record: DataclassInstance) -> None:
 def main() -> None:
     questions = load_questions(Path("data/questions.toml"))
     embedding_model = os.environ["EMBEDDING_MODEL"]
+    model = os.environ["MODEL"]
+    ask = connect(model, INSTRUCTIONS, SCHEMA)
+    total_usd = 0.0
     path = Path("results") / f"answers-{datetime.now(UTC):%Y%m%dT%H%M%SZ}.jsonl"
     with httpx.Client(base_url=os.environ["OLLAMA_URL"], timeout=120) as client:
         vectors = embed_articles(client, embedding_model, load_corpus(Path("data")).articles_in_force())
         for question in questions:
-            record = answer_question(
-                client, embedding_model, os.environ["MODEL"], int(os.environ["CONTEXT_TOKENS"]), question, vectors
-            )
+            record = answer_question(client, embedding_model, ask, model, question, vectors)
             append_record(path, record)
+            total_usd += record.usd
             print(f"\n{record.question}  ({record.seconds} s)\n  {record.articles}\n  {record.answer}")
-    print(f"\nSaved in {path}")
+    print(f"\nModel: {model}. Cost: US$ {total_usd:.6f}. Saved in {path}")
 
 
 if __name__ == "__main__":

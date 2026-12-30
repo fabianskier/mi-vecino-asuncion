@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from mi_vecino.answer import REFUSAL, ModelError, ask_model, build_messages, read_answer
+from mi_vecino.answer import REFUSAL, ModelError, ask_model, build_prompt, read_answer
 from mi_vecino.corpus import Article
 
 
@@ -19,7 +19,7 @@ def client_answering(status: int, body: dict[str, object], requests: list[httpx.
 def test_prompt_carries_the_question_and_each_article_with_its_source() -> None:
     article = Article("162/2024", "32", 23, "Queda prohibido el uso de bocinas.")
 
-    prompt = build_messages("¿Puedo tocar bocina?", [article])[-1]["content"]
+    prompt = build_prompt("¿Puedo tocar bocina?", [article])
 
     assert "[Ordenanza 162/2024, artículo 32]\nQueda prohibido el uso de bocinas." in prompt
     assert "¿Puedo tocar bocina?" in prompt

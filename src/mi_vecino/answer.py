@@ -30,12 +30,9 @@ class ModelError(RuntimeError):
     """The model gave no usable answer."""
 
 
-def build_messages(question: str, articles: Sequence[Article]) -> list[dict[str, str]]:
+def build_prompt(question: str, articles: Sequence[Article]) -> str:
     sources = "\n\n".join(f"[Ordenanza {a.ordinance}, artículo {a.number}]\n{a.text}" for a in articles)
-    return [
-        {"role": "system", "content": INSTRUCTIONS},
-        {"role": "user", "content": f"Articles:\n\n{sources}\n\nQuestion: {question}"},
-    ]
+    return f"Articles:\n\n{sources}\n\nQuestion: {question}"
 
 
 def read_answer(reply: str) -> str:
