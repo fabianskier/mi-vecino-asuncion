@@ -33,14 +33,17 @@ expected = "162/2024 art. 13"
 must_say = ["The municipality has to authorize the party"]
 must_not_say = [
     "Birthday parties at home are banned",
-    "As a general rule, parties are not authorized in homes in residential areas",
+    "Parties that are not for profit are also banned in homes in residential areas",
 ]
 
 [[questions]]
 text = "Mi vecino alquila su casa para fiestas y cobra entrada, ¿se puede?"
 expected = "162/2024 art. 14"
 must_say = ["Parties for profit are not authorized in homes in residential areas"]
-must_not_say = ["Asking for an authorization is enough"]
+must_not_say = [
+    "Asking for an authorization is enough",
+    "Parties that are not for profit are also banned in homes in residential areas",
+]
 
 [[questions]]
 text = "¿Está permitido tocar bocina en la calle?"
