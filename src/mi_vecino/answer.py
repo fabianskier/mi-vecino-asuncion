@@ -14,7 +14,8 @@ REFUSAL = "No lo pude confirmar."
 
 INSTRUCTIONS = """\
 You help residents of Asunción, Paraguay, understand city ordinances.
-Use only the articles below. Reply in JSON with one field:
+Use only the articles below. Don't add advice or offices that they don't mention.
+Reply in JSON with one field:
 - "answer": the answer in simple Spanish, in at most three sentences. If the articles don't answer the question, leave it empty.
 """
 
