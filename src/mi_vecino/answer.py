@@ -1,5 +1,6 @@
 """Asks a model to answer a question using only the articles that the search found."""
 
+import json
 from collections.abc import Mapping, Sequence
 from typing import Any
 
@@ -11,23 +12,39 @@ MAX_ANSWER_TOKENS = 300
 
 REFUSAL = "No lo pude confirmar."
 
-INSTRUCTIONS = f"""\
+INSTRUCTIONS = """\
 You help residents of Asunción, Paraguay, understand city ordinances.
-Answer in simple Spanish, in at most three sentences.
-Use only the articles below. If they don't answer the question, say exactly: "{REFUSAL}"
+Use only the articles below. Don't add advice or offices that they don't mention.
+Reply in JSON with one field:
+- "answer": the answer in simple Spanish, in at most three sentences. If the articles don't answer the question, leave it empty.
 """
+
+SCHEMA = {
+    "type": "object",
+    "properties": {"answer": {"type": "string"}},
+    "required": ["answer"],
+    "additionalProperties": False,
+}
 
 
 class ModelError(RuntimeError):
     """The model gave no usable answer."""
 
 
-def build_messages(question: str, articles: Sequence[Article]) -> list[dict[str, str]]:
+def build_prompt(question: str, articles: Sequence[Article]) -> str:
     sources = "\n\n".join(f"[Ordenanza {a.ordinance}, artículo {a.number}]\n{a.text}" for a in articles)
-    return [
-        {"role": "system", "content": INSTRUCTIONS},
-        {"role": "user", "content": f"Articles:\n\n{sources}\n\nQuestion: {question}"},
-    ]
+    return f"Articles:\n\n{sources}\n\nQuestion: {question}"
+
+
+def read_answer(reply: str) -> str:
+    """Return the model's answer, or the refusal when it left the answer empty. Only the code writes the refusal."""
+    try:
+        answer = json.loads(reply)["answer"]
+    except (json.JSONDecodeError, KeyError, TypeError) as error:
+        raise ModelError(f"the model gave no readable answer: {reply}") from error
+    if not isinstance(answer, str):
+        raise ModelError(f"the model gave no readable answer: {reply}")
+    return answer.strip() or REFUSAL
 
 
 def ask_model(

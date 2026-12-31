@@ -24,7 +24,7 @@ class Final:
 
 def final_grade(question: Question, answer: str, stated: Mapping[str, bool]) -> Final:
     """Right means that the answer states every required fact and none of the forbidden ones."""
-    first = grade(question.expected, answer)
+    first = grade(answer, has_answer=bool(question.expected))
     if first is Grade.RIGHT:
         return Final(first)
     if first is Grade.WRONG:
@@ -52,9 +52,9 @@ class Graded:
     final: Final
 
     @property
-    def had_article(self) -> bool:
-        """Whether the search gave the model the article that answers."""
-        return self.question.expected in self.articles
+    def had_articles(self) -> bool:
+        """Whether the search gave the model every article the answer needs."""
+        return bool(self.question.expected) and set(self.question.expected) <= set(self.articles)
 
 
 def grade_run(answers: Path, verdicts: Path, questions: Path) -> list[Graded]:
@@ -87,11 +87,11 @@ def main() -> None:
             print(f"{'':<13}   {reason}")
 
     grades = Counter(item.final.grade for item in run)
-    wrong_with_article = sum(item.final.grade is Grade.WRONG and item.had_article for item in run)
+    wrong_with_articles = sum(item.final.grade is Grade.WRONG and item.had_articles for item in run)
     print()
     for result in Grade:
         print(f"{result:<13} {grades[result]} of {len(run)}")
-    print(f"wrong with the right article in hand: {wrong_with_article} of {grades[Grade.WRONG]}")
+    print(f"wrong with every right article in hand: {wrong_with_articles} of {grades[Grade.WRONG]}")
 
 
 if __name__ == "__main__":

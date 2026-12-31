@@ -5,10 +5,10 @@ import pytest
 
 from mi_vecino.evaluation import Question
 from mi_vecino.grading import Grade
-from mi_vecino.report import Final, ReportError, final_grade, grade_run
+from mi_vecino.report import Final, Graded, ReportError, final_grade, grade_run
 
-PARTY = Question("¿Fiesta?", "162/2024 art. 13", ("Needs authorization",), ("Banned",))
-FINE = Question("¿Multa?", "")
+PARTY = Question("¿Fiesta?", ("162/2024 art. 13",), ("Needs authorization",), ("Banned",))
+FINE = Question("¿Multa?", ())
 
 
 @pytest.mark.parametrize(
@@ -58,7 +58,7 @@ def write_run(folder: Path, question: str) -> tuple[Path, Path, Path]:
     answers.write_text(json.dumps(record), encoding="utf-8")
     verdicts.write_text(json.dumps(verdict), encoding="utf-8")
     questions.write_text(
-        '[[questions]]\ntext = "¿Fiesta?"\nexpected = "162/2024 art. 13"\nmust_say = ["Needs authorization"]\n',
+        '[[questions]]\ntext = "¿Fiesta?"\nexpected = ["162/2024 art. 13"]\nmust_say = ["Needs authorization"]\n',
         encoding="utf-8",
     )
     return answers, verdicts, questions
@@ -68,7 +68,21 @@ def test_saved_answers_are_joined_with_their_verdicts(tmp_path: Path) -> None:
     [graded] = grade_run(*write_run(tmp_path, "¿Fiesta?"))
 
     assert graded.final == Final(Grade.RIGHT)
-    assert graded.had_article
+    assert graded.had_articles
+
+
+@pytest.mark.parametrize(
+    ("expected", "had_articles"),
+    [
+        pytest.param(("a", "b"), True, id="every article was given"),
+        pytest.param(("a", "z"), False, id="one is missing"),
+        pytest.param((), False, id="no article answers"),
+    ],
+)
+def test_model_had_the_articles_only_when_it_got_all_of_them(expected: tuple[str, ...], had_articles: bool) -> None:
+    graded = Graded(Question("¿Fiesta y camión?", expected), ("a", "b", "c"), "No.", "m", 1.5, Final(Grade.WRONG))
+
+    assert graded.had_articles is had_articles
 
 
 def test_text_that_is_not_a_test_question_is_rejected(tmp_path: Path) -> None:

@@ -6,9 +6,10 @@ from pathlib import Path
 
 import httpx
 
-from mi_vecino.answer import ask_model, build_messages
+from mi_vecino.answer import INSTRUCTIONS, SCHEMA, build_prompt, read_answer
 from mi_vecino.corpus import load_corpus
 from mi_vecino.embeddings import embed_articles, embed_question, nearest
+from mi_vecino.models import connect
 
 
 def main() -> None:
@@ -20,8 +21,8 @@ def main() -> None:
     with httpx.Client(base_url=os.environ["OLLAMA_URL"], timeout=120) as client:
         articles = embed_articles(client, embedding_model, corpus.articles_in_force())
         hits = nearest(embed_question(client, embedding_model, question), articles, limit=3)
-        messages = build_messages(question, [hit.article for hit in hits])
-        print(ask_model(client, os.environ["MODEL"], int(os.environ["CONTEXT_TOKENS"]), messages))
+    ask = connect(os.environ["MODEL"], INSTRUCTIONS, SCHEMA)
+    print(read_answer(ask(build_prompt(question, [hit.article for hit in hits])).text))
 
     print("\nArticles given to the model:")
     for hit in hits:

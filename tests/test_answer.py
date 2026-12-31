@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from mi_vecino.answer import ModelError, ask_model, build_messages
+from mi_vecino.answer import REFUSAL, ModelError, ask_model, build_prompt, read_answer
 from mi_vecino.corpus import Article
 
 
@@ -19,7 +19,7 @@ def client_answering(status: int, body: dict[str, object], requests: list[httpx.
 def test_prompt_carries_the_question_and_each_article_with_its_source() -> None:
     article = Article("162/2024", "32", 23, "Queda prohibido el uso de bocinas.")
 
-    prompt = build_messages("¿Puedo tocar bocina?", [article])[-1]["content"]
+    prompt = build_prompt("¿Puedo tocar bocina?", [article])
 
     assert "[Ordenanza 162/2024, artículo 32]\nQueda prohibido el uso de bocinas." in prompt
     assert "¿Puedo tocar bocina?" in prompt
@@ -62,3 +62,18 @@ def test_answer_cut_short_is_an_error() -> None:
 
     with pytest.raises(ModelError, match="cut short"):
         ask_model(client, "m", 4096, [])
+
+
+def test_answer_is_read_from_its_field() -> None:
+    assert read_answer('{"answer": " Está prohibido. "}') == "Está prohibido."
+
+
+@pytest.mark.parametrize("answer", ["", "  "])
+def test_empty_answer_becomes_the_refusal(answer: str) -> None:
+    assert read_answer(json.dumps({"answer": answer})) == REFUSAL
+
+
+@pytest.mark.parametrize("reply", ["No.", "[]", "{}", '{"answer": null}'])
+def test_reply_without_an_answer_field_is_an_error(reply: str) -> None:
+    with pytest.raises(ModelError, match="no readable answer"):
+        read_answer(reply)

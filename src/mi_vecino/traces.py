@@ -29,7 +29,7 @@ def send_run(langfuse: Langfuse, name: str, run: Sequence[Graded]) -> None:
                 as_type="chain",
                 input=item.question.text,
                 output=item.answer,
-                metadata={"expected_article": item.question.expected, "model_seconds": item.seconds},
+                metadata={"expected_articles": list(item.question.expected), "model_seconds": item.seconds},
             ),
         ):
             langfuse.start_observation(
@@ -46,7 +46,7 @@ def send_run(langfuse: Langfuse, name: str, run: Sequence[Graded]) -> None:
         if item.question.expected:
             langfuse.create_score(
                 name="right_article_found",
-                value=int(item.had_article),
+                value=int(item.had_articles),
                 data_type="BOOLEAN",
                 trace_id=trace_id,
                 score_id=f"{trace_id}-search",
