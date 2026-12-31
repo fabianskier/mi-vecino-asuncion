@@ -32,7 +32,8 @@ the status ignored, Haiku answered in all 3 runs that in residential zones the b
 - The 9 repealed articles were chosen because they cover the same matters as the questions. The numbers show what happens when similar repealed
   rules are around, not how often that happens in general.
 - The 15 questions were written for this project, not collected from residents, and were also used while improving the assistant.
-- An AI assistant, Claude, read and counted the answers. No second reader has checked the counts yet.
+- An AI assistant, Claude, read and counted the answers. A person confirmed the criterion on
+  one example of each kind (an old citation, an old time limit and an old penalty), but didn't recount every answer.
 - The filter only prevents this mistake. With it, qwen2.5:7b still answered a question about a birthday party at home with the rule for parties
   held for profit.
 
