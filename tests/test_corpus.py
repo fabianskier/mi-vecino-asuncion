@@ -19,7 +19,7 @@ def write_register(data_dir: Path, *entries: str) -> None:
 def test_repository_data_loads() -> None:
     corpus = load_corpus(DATA_DIR)
 
-    assert {article.ordinance for article in corpus.articles} == {"162/2024", "426/2014"}
+    assert {article.ordinance for article in corpus.articles} == {"162/2024", "183/2004", "426/2014"}
 
 
 def test_reviewed_status_is_kept(tmp_path: Path) -> None:
