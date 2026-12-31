@@ -4,7 +4,7 @@ import httpx
 import pytest
 
 from mi_vecino.answer import REFUSAL, ModelError, ask_model, build_prompt, read_answer
-from mi_vecino.corpus import Article
+from mi_vecino.corpus import Article, Status
 
 
 def client_answering(status: int, body: dict[str, object], requests: list[httpx.Request] | None = None) -> httpx.Client:
@@ -77,3 +77,14 @@ def test_empty_answer_becomes_the_refusal(answer: str) -> None:
 def test_reply_without_an_answer_field_is_an_error(reply: str) -> None:
     with pytest.raises(ModelError, match="no readable answer"):
         read_answer(reply)
+
+
+def test_prompt_says_which_articles_are_repealed_only_when_asked() -> None:
+    old, new = Article("1/2020", "8", 3, "No hace falta permiso."), Article("2/2024", "13", 21, "Hace falta permiso.")
+    statuses = {"1/2020": Status.REPEALED, "2/2024": Status.IN_FORCE}
+
+    told = build_prompt("¿Fiesta?", [old, new], statuses)
+
+    assert "[Ordenanza 1/2020, artículo 8, derogada]" in told
+    assert "[Ordenanza 2/2024, artículo 13, vigente]" in told
+    assert "derogada" not in build_prompt("¿Fiesta?", [old, new])

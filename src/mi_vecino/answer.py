@@ -6,11 +6,18 @@ from typing import Any
 
 import httpx
 
-from mi_vecino.corpus import Article
+from mi_vecino.corpus import Article, Status
 
 MAX_ANSWER_TOKENS = 300
 
 REFUSAL = "No lo pude confirmar."
+
+STATUS_NAMES = {
+    Status.IN_FORCE: "vigente",
+    Status.REPEALED: "derogada",
+    Status.PARTIALLY_REPEALED: "derogada en parte",
+    Status.UNKNOWN: "vigencia sin confirmar",
+}
 
 INSTRUCTIONS = """\
 You help residents of Asunción, Paraguay, understand city ordinances.
@@ -31,8 +38,14 @@ class ModelError(RuntimeError):
     """The model gave no usable answer."""
 
 
-def build_prompt(question: str, articles: Sequence[Article]) -> str:
-    sources = "\n\n".join(f"[Ordenanza {a.ordinance}, artículo {a.number}]\n{a.text}" for a in articles)
+def build_prompt(question: str, articles: Sequence[Article], statuses: Mapping[str, Status] | None = None) -> str:
+    """Join the articles and the question. With `statuses`, each article also says whether it is in force."""
+
+    def heading(article: Article) -> str:
+        status = f", {STATUS_NAMES[statuses[article.ordinance]]}" if statuses else ""
+        return f"[Ordenanza {article.ordinance}, artículo {article.number}{status}]"
+
+    sources = "\n\n".join(f"{heading(article)}\n{article.text}" for article in articles)
     return f"Articles:\n\n{sources}\n\nQuestion: {question}"
 
 

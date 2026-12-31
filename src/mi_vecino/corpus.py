@@ -60,6 +60,8 @@ def load_corpus(data_dir: Path) -> Corpus:
             if (ordinance, row["number"]) in seen:
                 raise CorpusError(f"{ordinance} has article {row['number']} twice")
             seen.add((ordinance, row["number"]))
+            if not isinstance(row.get("reviewed_on"), date):
+                continue  # Nobody has compared its text with the PDF yet
             articles.append(Article(ordinance, row["number"], row["page"], row["text"].strip()))
     return Corpus(tuple(articles), statuses)
 

@@ -19,7 +19,7 @@ def write_register(data_dir: Path, *entries: str) -> None:
 def test_repository_data_loads() -> None:
     corpus = load_corpus(DATA_DIR)
 
-    assert {article.ordinance for article in corpus.articles} == {"162/2024", "426/2014"}
+    assert {article.ordinance for article in corpus.articles} == {"162/2024", "183/2004", "426/2014"}
 
 
 def test_reviewed_status_is_kept(tmp_path: Path) -> None:
@@ -56,3 +56,27 @@ def test_only_articles_confirmed_as_in_force_are_kept() -> None:
     statuses = {"2/2024": Status.IN_FORCE, "1/2020": Status.REPEALED, "3/1956": Status.UNKNOWN}
 
     assert Corpus((repealed, current, unknown), statuses).articles_in_force() == (current,)
+
+
+def test_article_that_nobody_compared_with_the_pdf_is_left_out(tmp_path: Path) -> None:
+    write_register(tmp_path, ordinance("1/2020", "in_force"))
+    (tmp_path / "articles").mkdir()
+    (tmp_path / "articles" / "1-2020.toml").write_text(
+        """
+        ordinance = "1/2020"
+
+        [[articles]]
+        number = "1"
+        page = 1
+        reviewed_on = 2026-12-29
+        text = "compared"
+
+        [[articles]]
+        number = "2"
+        page = 1
+        text = "not compared yet"
+        """,
+        encoding="utf-8",
+    )
+
+    assert load_corpus(tmp_path).articles == (Article("1/2020", "1", 1, "compared"),)

@@ -1,0 +1,63 @@
+# Articles 14 and 15 are not here: 426/2014 replaced them.
+ordinance = "183/2004"
+
+[[articles]]
+number = "4"
+page = 2
+reviewed_on = 2026-12-30
+text = """
+Las fiestas, actos públicos y privados, y eventos en general, cuyo desarrollo generen ruidos molestos, deberán realizarse en locales específicamente habilitados para estos fines y siempre que posean el equipamiento, las instalaciones y la aislación acústica necesaria para prevenir vibraciones o emisiones sonoras que se ubiquen por encima de los niveles admitidos por esta Ordenanza.
+Para la habilitación de estos locales se deberá dar cumplimiento a las Ordenanzas del Plan Regulador de la Ciudad, de Prevención contra Incendios, del Reglamento General de Construcciones, además de todas aquellas que guardan relación con la habilitación de locales comerciales. Ello deberá ser verificado previamente por técnicos de las correspondientes Direcciones.
+"""
+
+[[articles]]
+number = "5"
+page = 2
+reviewed_on = 2026-12-30
+text = """
+Las fiestas, actos públicos y eventos en general podrán eventualmente realizarse en locales abiertos públicos como plazas, parques, paseos, calles, o locales privados como clubes, asociaciones políticas, gremiales, deportivas entre otros, siempre que las emisiones de ruidos y vibraciones se ajusten a los niveles admisibles en esta ordenanza para cada zona de la ciudad, además de cumplir con los requerimientos establecidos para la obtención de los permisos municipales.
+
+En los locales abiertos se podrán realizar eventos en forma discontinua, en los días fijados por la Municipalidad y bajo las condiciones establecidas en el Art. 6°, no se permitirá la realización de estos eventos en las zonas AR1, definidas por el Plan Regulador.
+
+A los efectos de esta Ordenanza se entenderá por locales abiertos públicos o privados, aquellos que no posean cobertura superior horizontal y cerramientos verticales en su perímetro, construidos con la debida aislación acústica.
+"""
+
+[[articles]]
+number = "7"
+page = 3
+reviewed_on = 2026-12-30
+text = """
+No se autorizaran fiestas, actos públicos y/o privados o eventos con fines lucrativos en viviendas particulares emplazadas en las áreas residenciales definidas como tales por el Plan Regulador de la Ciudad.
+"""
+
+[[articles]]
+number = "8"
+page = 3
+reviewed_on = 2026-12-30
+text = """
+Las reuniones sociales, actos o eventos sin fines lucrativos que se realicen en viviendas particulares y cuyo desarrollo se encuadre dentro de las disposiciones de emisiones sonoras y vibraciones admisibles por esta ordenanza no requerirán de la autorización municipal a la que hace referencia el Artículo 6°.
+"""
+
+[[articles]]
+number = "18"
+page = 5
+reviewed_on = 2026-12-30
+text = """
+Queda prohibido el uso de bocinas de automotores, salvo razón de peligro inminente.
+"""
+
+[[articles]]
+number = "31"
+page = 8
+reviewed_on = 2026-12-30
+text = """
+Cualquier persona puede presentar denuncia ante cualquier autoridad Municipal, Policial o Fiscalía Penal Ambiental, las cuales están obligadas a intervenir y disponer la reducción, o prohibición de los ruidos molestos.
+"""
+
+[[articles]]
+number = "37"
+page = 9
+reviewed_on = 2026-12-30
+text = """
+La Escala de penalidades a ser aplicadas por las faltas cometidas en contravención a esta Ordenanza, será establecida de acuerdo a lo dispuesto en la Ordenanza Municipal N° 131/00 “QUE ESTABLECE LA ESCALA DE SANCIONES APLICABLES A LAS FALTAS COMETIDAS CONTRA LAS ORDENANZAS MUNICIPALES”.
+"""
