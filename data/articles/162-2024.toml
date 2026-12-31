@@ -1,6 +1,32 @@
 ordinance = "162/2024"
 
 [[articles]]
+number = "4"
+page = 19
+reviewed_on = 2026-12-30
+text = """
+Queda prohibido en ambientes públicos y privados, la generación de ruidos o vibraciones, sea cual fuere su origen o localización, cuando por su intensidad afecten al reposo, la tranquilidad, la salud o a los bienes materiales de los vecinos. Los niveles máximos de emisión admisibles se establecen en esta ordenanza.
+"""
+
+[[articles]]
+number = "9"
+page = 20
+reviewed_on = 2026-12-30
+text = """
+Las fiestas, actos públicos y privados, y eventos en general, en cuyo desarrollo se generen ruidos molestos, deberán realizarse en locales específicamente habilitados para estos fines y siempre que posean el equipamiento, las instalaciones y la aislación acústica necesaria para prevenir vibraciones o emisiones sonoras que se ubiquen por encima de los niveles admitidos por esta ordenanza.
+"""
+
+[[articles]]
+number = "11"
+page = 21
+reviewed_on = 2026-12-30
+text = """
+La realización de fiestas, actos públicos y eventos en general podrán eventualmente ser autorizados en locales abiertos públicos como plazas, parques, paseos, calles; o en locales privados como clubes, asociaciones políticas, gremiales, deportivas, entre otros, siempre que la autoridad de aplicación municipal considere que el sitio es apto para la actividad, y las emisiones de ruidos y vibraciones se ajusten a los niveles permitidos en esta ordenanza para cada zona de la ciudad, además de cumplir con los requerimientos establecidos para la obtención de los permisos municipales.
+
+No se permitirá la realización de eventos en locales abiertos en las zonas habitacionales AR1, definida como tal por el Plan Regulador.
+"""
+
+[[articles]]
 number = "13"
 page = 21
 reviewed_on = 2026-12-29
@@ -14,6 +40,25 @@ page = 21
 reviewed_on = 2026-12-29
 text = """
 No se autorizarán fiestas, actos públicos y/o privados o eventos con fines lucrativos en viviendas particulares emplazadas en las áreas residenciales definidas como tales por el Plan Regulador de la Ciudad.
+"""
+
+[[articles]]
+number = "20"
+page = 22
+reviewed_on = 2026-12-30
+text = """
+Queda prohibida la difusión publicitaria sonora, así como promoción para la venta de productos, artículos o mercaderías de cualquier naturaleza a través de amplificadores, altavoces fijos o móviles, tanto desde propiedades privadas o públicas, como en los bienes del dominio público, salvo expresa autorización de la Municipalidad. Están incluidas dentro de esta restricción las campañas de concienciación cívica, electorales o de educación comunitaria.
+"""
+
+[[articles]]
+number = "22"
+page = 22
+reviewed_on = 2026-12-30
+text = """
+Las actividades mencionadas en el Art. 20° deberán ser realizadas dentro del siguiente horario:
+
+Días hábiles de 08:00 hs. a 12:00 hs. y de 15:00 hs. a 20:00 hs.
+Domingos y feriados de 09:30 hs. a 12:00 hs. y de 16:00 hs. a 20:00 hs.
 """
 
 [[articles]]
@@ -35,9 +80,57 @@ Las actividades de carga y descarga de mercaderías, manipulación de cajas, con
 """
 
 [[articles]]
+number = "31"
+page = 23
+reviewed_on = 2026-12-30
+text = """
+Queda expresamente prohibido para todo tipo de vehículo:
+
+a) el uso de escapes libres en la vía pública, o con silenciadores ineficaces, incompletos, inadecuados, deteriorados o con tubos resonadores.
+b) con dispositivos o equipo de audio y cajas acústicas, que en su funcionamiento superen los límites que establece la presente ordenanza.
+"""
+
+[[articles]]
 number = "32"
 page = 23
 reviewed_on = 2026-12-29
 text = """
 Queda prohibido el uso de bocinas de automotores, salvo casos de peligro inminente.
+"""
+
+[[articles]]
+number = "33"
+page = 24
+reviewed_on = 2026-12-30
+text = """
+Los vehículos de la policía, ambulancias, cuerpos de bomberos, instituciones públicas en servicio, podrán hacer uso de sirenas o señales acústicas.
+"""
+
+[[articles]]
+number = "49"
+page = 27
+reviewed_on = 2026-12-30
+text = """
+Toda persona física o jurídica que detecte la transgresión a las disposiciones de la presente norma, puede hacer la denuncia respectiva ante la autoridad competente, sea por escrito o por teléfono, las cuales están obligadas a intervenir y disponer la reducción, o prohibición de los ruidos molestos.
+
+Las denuncias podrán ser realizadas ante el Municipio durante el horario laboral y/o ante la Policía Nacional las 24 horas del día. Lo actuado por la Policía Nacional se informará al Ministerio Público y a la Municipalidad competente, a los efectos legales respectivos.
+El Acta de Intervención Policial, la cual será considerada instrumento de prueba fehaciente en concordancia con lo establecido en el Art. 8° de la Ley 63.902/19 “Que regula la emisión de ruidos”.
+
+Asimismo, se podrá utilizar el mecanismo de denuncia dispuesto por el Art. 4° de la Ordenanza N° 216/2019 “QUE REGULA LA UTILIZACIÓN DE MEDIOS TECNOLÓGICOS COMO INSTRUMENTOS DE CARÁCTER PROBATORIO EN EL RÉGIMEN PENAL DE FALTAS MUNICIPALES”
+"""
+
+[[articles]]
+number = "56"
+page = 28
+reviewed_on = 2026-12-30
+text = """
+Serán calificadas como Faltas leves, la contravención a los Artículos: 19°, 20°, 32°, 34° y 45°.
+"""
+
+[[articles]]
+number = "59"
+page = 29
+reviewed_on = 2026-12-30
+text = """
+Las multas en ningún caso podrán ser inferiores a 5 (cinco) ni superiores a 50 (cincuenta) jornales mínimos en concordancia con lo establecido en la Ley 6.390/20 “Que regula la emisión de ruidos”.
 """
